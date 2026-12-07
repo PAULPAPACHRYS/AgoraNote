@@ -2,11 +2,11 @@
 Getting text out of uploaded files, preparing audio for transcription, and cutting text into blocks
 
 Three parts:
-1. **Documents** (extract_text): .txt/.md are read directly, .pdf with pypdf, .docx with python-docx
+1. Documents (extract_text): .txt/.md are read directly, .pdf with pypdf, .docx with python-docx
    PDF page headers/footers are removed (strip_repeated_lines)
-2. **Blocks** (split_into_blocks): the combined text is cut into ~1,000-character blocks at paragraph
+2. Blocks (split_into_blocks): the combined text is cut into ~1,000-character blocks at paragraph
    or sentence boundaries, the LLM decides chapter boundaries in terms of these numbered blocks
-3. **Audio/video** (prepare_audio): ffmpeg converts a recording into small MP3 segments for Whisper
+3. Audio/video (prepare_audio): ffmpeg converts a recording into small MP3 segments for Whisper
 
 problems with the user's material raise ProcessingError, whose message is shown to the user
 """
@@ -24,9 +24,9 @@ from app.messages import message
 
 
 class ProcessingError(Exception):
-    # problem with the user's material; `message` (a code plus values, see messages.py) is shown to the user
+    # problem with the user's material, `message` (a code plus values, see messages.py) is shown to the user
     def __init__(self, code: str, **values):
-        super().__init__(code)  # str(exc) is the code, e.g. in the logs
+        super().__init__(code)  # str(exc) is the code, ex: in the logs
         self.message = message(code, **values)
 
 
@@ -40,13 +40,12 @@ def clean_text(text: str) -> str:
 
 def extract_text(path: str, filename: str) -> str:
     """
-    Plain text of a .txt, .md, .pdf or .docx file
-    `path` is the local copy to read
+    plain text of a .txt, .md, .pdf or .docx file `path` is the local copy to read
     `filename` is the user's original name (for the extension and for error messages)
     """
     ext = filename.lower().rsplit(".", 1)[-1]  # "Notes.PDF" -> "pdf"
     if ext in ("txt", "md"):
-        # errors="replace": a file that isn't valid UTF-8 still opens; bad bytes become "?"-like marks
+        # errors="replace": a file that isn't valid UTF-8 still opens, bad bytes become "?"-like marks
         with open(path, encoding="utf-8", errors="replace") as f:
             return clean_text(f.read())
     if ext == "pdf":
@@ -67,11 +66,11 @@ def _line_key(line: str) -> str:
 def strip_repeated_lines(pages: list[str]) -> list[str]:
     """
     remove page headers and footers: lines found on at least half of the pages, and bare page numbers
-    slides repeat the course code, date or lecturer's name on every page; left in, they end up in chapter titles and summaries
+    slides repeat the course code, date or lecturer's name on every page else they end up in chapter titles and summaries
     """
     if len(pages) < 3:  # too few pages to tell a header from real content
         return pages
-    # how many pages does each line appear? (a set per page: a line counts once per page)
+    # how many pages does each line appear? a set per page: a line counts once per page
     counts = Counter(key for page in pages for key in {_line_key(line) for line in page.splitlines() if line.strip()})
     repeated = {key for key, n in counts.items() if n >= len(pages) / 2}
     return [
@@ -113,7 +112,7 @@ def split_sentences(text: str) -> list[str]:
 
 
 def _hard_wrap(text: str, size: int) -> list[str]:
-    # cut an over-long 'sentence' (e.g. an unpunctuated transcript) at word boundaries
+    # cut an over-long 'sentence' (ex: an unpunctuated transcript) at word boundaries
     if len(text) <= size:
         return [text]
     # add words to the current piece until the next word would make it too long, then start a new one
@@ -167,7 +166,7 @@ def split_into_blocks(text: str, size: int = BLOCK_CHARS) -> list[str]:
 
 # --- audio and video ------------------------------------------------------------------------------
 
-# 10-minute segments of mono 16 kHz MP3 at 32 kbit/s are ~2.4 MB and 16 kHz mono, what Whisper works with usually
+# 10 minute segments of mono 16 kHz MP3 at 32 kbit/s are ~2.4 MB and 16 kHz mono, what Whisper works with usually
 SEGMENT_SECONDS = 600
 
 
@@ -185,7 +184,7 @@ def audio_duration(path: str) -> float:
 
 def prepare_audio(path: str, filename: str, out_dir: str, segment_seconds: int = SEGMENT_SECONDS) -> list[str]:
     """
-    convert an audio/video file to mono 16 kHz MP3 segments in out_dir; returns their paths in order
+    convert an audio/video file to mono 16 kHz MP3 segments in out_dir, returns their paths in order
     one ffmpeg run does everything: reads any format it knows (mp3, m4a, wav, ogg, webm, mp4 ...),
     drops the video track, converts the sound, and writes segment_000.mp3, segment_001.mp3, ...
     of at most `segment_seconds` each (the "segment" muxer)
@@ -194,7 +193,7 @@ def prepare_audio(path: str, filename: str, out_dir: str, segment_seconds: int =
         [
             "ffmpeg", "-loglevel", "error", "-i", path,
             "-vn", "-ac", "1", "-ar", "16000", "-b:a", "32k",  # drop video, mono, 16 kHz, low bitrate
-            # cut into segments; every segment's timestamps start at 0, as if it were its own file
+            # cut into segments, every segment's timestamps start at 0, as if it were its own file
             "-f", "segment", "-segment_time", str(segment_seconds), "-reset_timestamps", "1",
             os.path.join(out_dir, "segment_%03d.mp3"),
         ],

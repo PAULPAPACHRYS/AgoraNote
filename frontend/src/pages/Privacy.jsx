@@ -29,15 +29,15 @@ function PrivacyEnglish() {
       <h1>Privacy</h1>
       <p>
         This page explains what AgoraNote stores about you, where it is kept and how to delete it.
-        AgoraNote shows no ads, doesn't sell or share your data, and uses no analytics or tracking.
+        AgoraNote shows no ads, doesn't sell or share your data and uses no analytics or tracking.
       </p>
 
       <h2>Your account: Clerk</h2>
       <p>
         Signing in is handled by <a href="https://clerk.com/legal/privacy">Clerk</a>, a company based
-        in the United States. Clerk stores your account: your email address, your name and picture if
-        you add them, your password or the account you sign in with (such as Google), and a list of
-        the devices you are signed in on. AgoraNote never sees your password.
+        in the United States. Clerk stores your account data which includes your email address, your name 
+        and picture if you add them, your password or the account you sign in with (such as Google)
+        and a list of the devices you are signed in on. AgoraNote never sees your password.
       </p>
       <p>
         AgoraNote's own database keeps only the ID that Clerk gives your account and your email address,
@@ -47,28 +47,28 @@ function PrivacyEnglish() {
       <h2>Your study material: Cloudflare R2 and AgoraNote's database</h2>
       <p>
         The files you upload (documents and recordings) are stored in{" "}
-        <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> R2, an online storage
-        service, in a private storage space that only AgoraNote's servers can open. The written
-        transcripts of your recordings are kept there too.
+        <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare R2</a>, an online storage
+        service in a private space that only AgoraNote's servers can open.
+        The written transcripts of your recordings are also kept there.
       </p>
       <p>AgoraNote's database stores:</p>
       <ul>
-        <li>the text taken from your files or pasted in, and the names and sizes of your files;</li>
+        <li>The text taken from your files or pasted in and the names and sizes of your files.</li>
         <li>
-          everything made from it: chapters, summaries, key concepts, flashcards, study aids and quiz
-          questions;
+          Everything made from your files like chapters, summaries, key concepts, flashcards, study aids and quiz
+          questions.
         </li>
-        <li>your quiz answers, points and progress;</li>
-        <li>your display settings (theme, text size and so on) and your language;</li>
+        <li>Your quiz answers, points and progression.</li>
+        <li>Your display settings and language preference.</li>
         <li>
-          when you created each study set in the last 24 hours, for the daily limit on new study sets.
-          This is kept for 24 hours even if you delete the set.
+          When you created each study set in the last 24 hours, used for the daily limit on new study sets.
+          This is kept for 24 hours even if you delete that set.
         </li>
       </ul>
       <p>
-        Other AgoraNote users can't see any of it. As with any website, the people who run AgoraNote can
-        technically open the stored data. The servers also keep technical logs (for example, which
-        address asked for which page, and when) to find and fix problems.
+        Other AgoraNote users can not see any of this infromation. As with any website, the people who run AgoraNote 
+        can technically open the stored data. The servers also keep technical logs (for example, which
+        address asked for which page and when) to find and fix issues.
       </p>
       <p>
         AgoraNote's servers and its database are hosted by{" "}
@@ -80,24 +80,22 @@ function PrivacyEnglish() {
       <p>
         AgoraNote uses AI models from <a href="https://openai.com/policies/privacy-policy/">OpenAI</a>,
         a company based in the United States, to turn recordings into text, split your material into
-        chapters, and write the study material and quiz questions. To do this, your recordings and the
-        text of your material are sent to OpenAI.
+        chapters and write the study material and quiz questions. Files, recordings and typed
+        text are sent to OpenAI in order to produce the study set material.
       </p>
       <p>
         OpenAI does not use what AgoraNote sends to train its AI models. It may keep the text for up to
-        30 days to detect misuse of its service, and then deletes it. Recordings sent to be turned into
+        30 days to detect misuse of its service and then deletes it. Recordings sent to be turned into
         text are not kept.
       </p>
 
       <h2>In your browser</h2>
       <ul>
         <li>
-          Your display settings and language are saved in your browser, so they apply straight away,
-          even before you sign in.
+          Your display settings and language are saved in your browser, so they apply straight away, even before you sign in.
         </li>
         <li>
-          Clerk keeps you signed in with cookies. They are needed for signing in and are not used for
-          tracking.
+          Clerk keeps you signed in with cookies. They are needed for signing in and are not used for tracking.
         </li>
       </ul>
 
@@ -106,11 +104,11 @@ function PrivacyEnglish() {
       <ul>
         <li>
           <strong>One study set:</strong> open it and choose "Delete study set". Its files, transcripts
-          and everything made from it are deleted straight away.
+          and everything made from it are deleted right away.
         </li>
         <li>
           <strong>Your whole account:</strong> open the account menu at the top right, choose "Manage
-          account", then delete your account under "Security". Clerk deletes your account, and AgoraNote
+          account" then delete your account under "Security". Clerk deletes your account and AgoraNote
           deletes all your study sets, files and progress.
         </li>
       </ul>
@@ -118,24 +116,24 @@ function PrivacyEnglish() {
   );
 }
 
-//same as PrivacyEnglish but in Greek. the button names are the ones the Greek interface shows (Clerk's own menu included)
+//same as PrivacyEnglish but in Greek, the button names are the ones the Greek interface shows (Clerk's own menu included)
 function PrivacyGreek() {
   return (
     <>
       <h1>Απόρρητο</h1>
       <p>
         Αυτή η σελίδα εξηγεί τι αποθηκεύει το AgoraNote για εσάς, πού φυλάσσεται και πώς μπορείτε να το
-        διαγράψετε. Το AgoraNote δεν δείχνει διαφημίσεις, δεν πουλά και δεν μοιράζεται τα δεδομένα σας,
+        διαγράψετε. Το AgoraNote δεν δείχνει διαφημίσεις, δεν πουλά και δεν μοιράζεται τα δεδομένα σας
         και δεν χρησιμοποιεί εργαλεία ανάλυσης ή παρακολούθησης.
       </p>
 
       <h2>Ο λογαριασμός σας: Clerk</h2>
       <p>
         Τη σύνδεση τη διαχειρίζεται η <a href="https://clerk.com/legal/privacy">Clerk</a>, μια εταιρεία με
-        έδρα στις Ηνωμένες Πολιτείες. Η Clerk αποθηκεύει τον λογαριασμό σας: τη διεύθυνση email σας, το
+        έδρα στις Ηνωμένες Πολιτείες. Η Clerk αποθηκεύει τον λογαριασμό σας τη διεύθυνση email σας, το
         όνομα και τη φωτογραφία σας αν τα προσθέσετε, τον κωδικό σας ή τον λογαριασμό με τον οποίο
-        συνδέεστε (π.χ. Google), και μια λίστα με τις συσκευές στις οποίες είστε συνδεδεμένοι. Το AgoraNote
-        δεν βλέπει ποτέ τον κωδικό σας.
+        συνδέεστε (π.χ. Google), και μια λίστα με τις συσκευές στις οποίες είστε συνδεδεμένοι. 
+        Το AgoraNote δεν βλέπει ποτέ τον κωδικό σας.
       </p>
       <p>
         Η βάση δεδομένων του AgoraNote κρατά μόνο το αναγνωριστικό που δίνει η Clerk στον λογαριασμό σας
@@ -146,24 +144,23 @@ function PrivacyGreek() {
       <p>
         Τα αρχεία που ανεβάζετε (έγγραφα και ηχογραφήσεις) αποθηκεύονται στο R2 της{" "}
         <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, μια υπηρεσία αποθήκευσης στο
-        διαδίκτυο, σε έναν ιδιωτικό χώρο που μόνο οι διακομιστές του AgoraNote μπορούν να ανοίξουν. Εκεί
-        φυλάσσονται και οι γραπτές απομαγνητοφωνήσεις των ηχογραφήσεών σας.
+        διαδίκτυο, σε έναν ιδιωτικό χώρο που μόνο οι διακομιστές του AgoraNote μπορούν να ανοίξουν.
+        Εκεί φυλάσσονται και οι γραπτές απομαγνητοφωνήσεις των ηχογραφήσεών σας.
       </p>
       <p>Η βάση δεδομένων του AgoraNote αποθηκεύει:</p>
       <ul>
         <li>
-          το κείμενο που προέρχεται από τα αρχεία σας ή που επικολλήσατε, και τα ονόματα και τα μεγέθη
-          των αρχείων σας·
+          Το κείμενο που προέρχεται από τα αρχεία σας ή που επικολλήσατε και τα ονόματα και τα μεγέθη των αρχείων σας.
         </li>
         <li>
-          ό,τι δημιουργείται από αυτό: κεφάλαια, περιλήψεις, βασικές έννοιες, κάρτες ερωτήσεων, βοηθήματα
-          μελέτης και ερωτήσεις κουίζ·
+          Ότι δημιουργείται από αυτό δηλαδη κεφάλαια, περιλήψεις, βασικές έννοιες, κάρτες ερωτήσεων, βοηθήματα
+          μελέτης και ερωτήσεις κουίζ.
         </li>
-        <li>τις απαντήσεις σας στα κουίζ, τους πόντους και την πρόοδό σας·</li>
-        <li>τις ρυθμίσεις εμφάνισης (θέμα, μέγεθος κειμένου κ.λπ.) και τη γλώσσα σας·</li>
+        <li>Τις απαντήσεις σας στα κουίζ, τους πόντους και την πρόοδό σας.</li>
+        <li>Τις ρυθμίσεις εμφάνισης και τη γλώσσα που έχετε θέσει.</li>
         <li>
-          πότε δημιουργήσατε κάθε σετ μελέτης τις τελευταίες 24 ώρες, για το ημερήσιο όριο νέων σετ
-          μελέτης. Αυτό φυλάσσεται για 24 ώρες ακόμη κι αν διαγράψετε το σετ.
+          Πότε δημιουργήσατε κάθε σετ μελέτης τις τελευταίες 24 ώρες, για το ημερήσιο όριο νέων σετ μελέτης.
+          Αυτό φυλάσσεται για 24 ώρες ακόμη κι αν διαγράψετε το σετ που δημιουργήσατε.
         </li>
       </ul>
       <p>
@@ -183,24 +180,23 @@ function PrivacyGreek() {
         Το AgoraNote χρησιμοποιεί μοντέλα AI της{" "}
         <a href="https://openai.com/policies/privacy-policy/">OpenAI</a>, μιας εταιρείας με έδρα στις
         Ηνωμένες Πολιτείες, για να μετατρέψει τις ηχογραφήσεις σε κείμενο, να χωρίσει το υλικό σας σε
-        κεφάλαια και να γράψει το υλικό μελέτης και τις ερωτήσεις των κουίζ. Για τον σκοπό αυτό, οι
-        ηχογραφήσεις σας και το κείμενο του υλικού σας στέλνονται στην OpenAI.
+        κεφάλαια και να γράψει το υλικό μελέτης και τις ερωτήσεις των κουίζ. Για τον σκοπό αυτό, 
+        οι ηχογραφήσεις σας και το κείμενο του υλικού σας στέλνονται στην OpenAI.
       </p>
       <p>
-        Η OpenAI δεν χρησιμοποιεί όσα στέλνει το AgoraNote για να εκπαιδεύσει τα μοντέλα AI της. Μπορεί να
-        κρατήσει το κείμενο για έως 30 ημέρες, για τον εντοπισμό κατάχρησης της υπηρεσίας της, και μετά
-        το διαγράφει. Οι ηχογραφήσεις που στέλνονται για μετατροπή σε κείμενο δεν φυλάσσονται.
+        Η OpenAI δεν χρησιμοποιεί όσα στέλνει το AgoraNote για να εκπαιδεύσει τα μοντέλα AI της. 
+        Μπορεί να κρατήσει το κείμενο για έως 30 ημέρες, για τον εντοπισμό κατάχρησης της υπηρεσίας της, 
+        και μετά το διαγράφει. Οι ηχογραφήσεις που στέλνονται για μετατροπή σε κείμενο δεν φυλάσσονται.
       </p>
 
       <h2>Στο πρόγραμμα περιήγησής σας</h2>
       <ul>
         <li>
-          Οι ρυθμίσεις εμφάνισης και η γλώσσα σας αποθηκεύονται στο πρόγραμμα περιήγησής σας, ώστε να
-          ισχύουν αμέσως, ακόμη και πριν συνδεθείτε.
+          Οι ρυθμίσεις εμφάνισης και η γλώσσα σας αποθηκεύονται στο πρόγραμμα περιήγησής σας,
+          ώστε να ισχύουν αμέσως, ακόμη και πριν συνδεθείτε.
         </li>
         <li>
-          Η Clerk σάς κρατά συνδεδεμένους με cookies. Χρειάζονται για τη σύνδεση και δεν χρησιμοποιούνται
-          για παρακολούθηση.
+          Η Clerk σάς κρατά συνδεδεμένους με cookies. Χρειάζονται για τη σύνδεση και δεν χρησιμοποιούνται για παρακολούθηση.
         </li>
       </ul>
 
@@ -208,14 +204,14 @@ function PrivacyGreek() {
       <p>Το υλικό σας φυλάσσεται μέχρι να το διαγράψετε.</p>
       <ul>
         <li>
-          <strong>Ένα σετ μελέτης:</strong> ανοίξτε το και επιλέξτε «Διαγραφή σετ μελέτης». Τα αρχεία του,
-          οι απομαγνητοφωνήσεις και ό,τι δημιουργήθηκε από αυτό διαγράφονται αμέσως.
+          <strong>Ένα σετ μελέτης:</strong> Ανοίξτε το και επιλέξτε «Διαγραφή σετ μελέτης». 
+          Τα αρχεία του, οι απομαγνητοφωνήσεις και ό,τι δημιουργήθηκε από αυτό διαγράφονται αμέσως.
         </li>
         <li>
-          <strong>Ολόκληρος ο λογαριασμός σας:</strong> ανοίξτε το μενού λογαριασμού πάνω δεξιά, επιλέξτε
-          «Διαχείριση λογαριασμού» και διαγράψτε τον λογαριασμό σας στην ενότητα «Ασφάλεια». Η Clerk
-          διαγράφει τον λογαριασμό σας και το AgoraNote διαγράφει όλα τα σετ μελέτης, τα αρχεία και την
-          πρόοδό σας.
+          <strong>Ολόκληρος ο λογαριασμός σας:</strong> Ανοίξτε το μενού λογαριασμού πάνω δεξιά,
+          επιλέξτε «Διαχείριση λογαριασμού» και διαγράψτε τον λογαριασμό σας στην ενότητα «Ασφάλεια».
+          Η Clerk διαγράφει τον λογαριασμό σας και το AgoraNote διαγράφει όλα τα σετ μελέτης, 
+          τα αρχεία και την πρόοδό σας.
         </li>
       </ul>
     </>

@@ -4,7 +4,7 @@ quiz: show a chapter's questions and grade answers
     GET  /api/chapters/{id}/quiz          the quiz state (403 while the chapter's quiz is locked)
     POST /api/questions/{id}/answer       {"selected_index": 0-3} -> correct?, points, explanation
 
-all grading happens here on the server; the browser never gets the right answer before answering
+all grading happens here on the server, the browser never gets the right answer before answering
 a wrong answer queues `generate_replacement_question` (worker.py), 
 which adds a new question on the same topic in the background meanwhile the topic shows as "preparing"
 """
@@ -29,7 +29,7 @@ router = APIRouter(prefix="/api")
 
 
 def require_unlocked(scores: list[dict], chapter: Chapter) -> dict:
-    #this chapter's score; 403 with the unlock requirement if its quiz is still locked
+    #this chapter's score, 403 with the unlock requirement if its quiz is still locked
     score = next(s for s in scores if s["id"] == chapter.id)  # this chapter's entry in the list
     if not score["quiz_unlocked"]:
         needed = points_to_unlock(scores, chapter.id)

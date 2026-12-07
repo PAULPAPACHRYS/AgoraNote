@@ -5,8 +5,8 @@
  place for every request: the API's address is prefixed, the login token is attached,
  JSON is encoded and decoded, and errors become JavaScript Errors with a readable message in the interface language
  
- ex: const sets = await api("/api/study-sets");
-          await api(`/api/questions/${id}/answer`, { method: "POST", body: { selected_index: 2 } });
+ ex: const sets = await api("/api/study-sets")
+          await api(`/api/questions/${id}/answer`, { method: "POST", body: { selected_index: 2 } })
 */
 import { getToken } from "./auth.js";
 import { messageText, t } from "./i18n.js";
@@ -18,7 +18,7 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 export async function api(path, options = {}) {
   const headers = { ...(options.headers || {}) };
 
-  // ask for a fresh token on every request; provider tokens are short-lived
+  // ask for a fresh token on every request, provider tokens are short-lived
   const token = await getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -37,12 +37,12 @@ export async function api(path, options = {}) {
     throw new Error(t("error.no_server"));
   }
 
-  //some answers have no body (e.g. 204 after a delete): then `data` is null
+  //some answers have no body (ex: 204 after a delete): then `data` is null
   const data = await response.json().catch(() => null);
   if (!response.ok) {
-    // our API's errors carry a message code plus values, e.g.
+    // our API's errors carry a message code plus values
     // {"detail": {"code": "study_set_not_found", "values": {}}}, shown in the interface language
-    //others (e.g. FastAPI's own 422 answers) get a general text with the status code
+    //others (ex: FastAPI's own 422 answers) get a general text with the status code
     const detail = data && data.detail;
     const message = detail && detail.code ? messageText(detail) : t("error.request_failed", { status: response.status });
     const error = new Error(message);
@@ -53,8 +53,7 @@ export async function api(path, options = {}) {
 }
 /*
  true when a page's thing doesn't exist (or belongs to someone else, which the API also answers with 404)
- so the page shows the "Page not found" page, 422 is FastAPI's answer to an id that isn't a number at all (e.g. /sets/abc)
- which doesn't exist either
+ so the page shows the "Page not found" page, 422 is FastAPI's answer to an id that isn't a number at all which doesn't exist either
 */
 export function isNotFound(error) {
   return error.status === 404 || error.status === 422;

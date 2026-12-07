@@ -22,7 +22,7 @@ from app.ai.gpu import use_gpu
 log = logging.getLogger(__name__)
 
 '''
-upper limit for one reply, hidden "thinking" included. Our biggest reply (a chapter's materials) is ~2,000-3,500 tokens, plus ~1,000 when the model thinks,
+upper limit for one reply, hidden "thinking" included, our biggest reply (a chapter's materials) is ~2,000-3,500 tokens, plus ~1,000 when the model thinks,
 the cap stops a runaway reply together with generate.MAX_CHAPTER_CHARS it keeps every call inside a 16k-token context window
 '''
 MAX_COMPLETION_TOKENS = 7000
@@ -42,11 +42,10 @@ def complete_json(system: str, user: str, schema: dict | None = None, name: str 
     send a system + user prompt and return the reply parsed as a JSON object
 
     with `schema` (a JSON Schema), the provider is asked for structured output: the model can then
-    only produce JSON of that shape (Ollama enforces it with a grammar). Without it, plain JSON mode
+    only produce JSON of that shape, Ollama enforces it with a grammar, without it, plain JSON mode
 
     raises httpx errors for network problems, timeouts, rate limits and 5xx (the Celery task retries those),
-    RuntimeError for other HTTP errors (retrying won't help), 
-    and ValueError when the reply isn't valid JSON (generate._ask retries that once)
+    RuntimeError for other HTTP errors (retrying won't help) and ValueError when the reply isn't valid JSON
     """
 
     # request body of the OpenAI Chat Completions API
@@ -61,7 +60,7 @@ def complete_json(system: str, user: str, schema: dict | None = None, name: str 
     }
     openai = "api.openai.com" in config.LLM_BASE_URL
     # the cap on the reply has two names: OpenAI's newer models only accept "max_completion_tokens"
-    # (and reject "max_tokens"), while Ollama still only reads the older "max_tokens"
+    # reject "max_tokens", while Ollama still only reads the older "max_tokens"
     if openai:
         body["max_completion_tokens"] = MAX_COMPLETION_TOKENS
     else:
@@ -69,7 +68,7 @@ def complete_json(system: str, user: str, schema: dict | None = None, name: str 
     if config.LLM_REASONING_EFFORT:
         body["reasoning_effort"] = config.LLM_REASONING_EFFORT
     # fairly deterministic: we want faithful summaries, not creativity. OpenAI's models accept a
-    # temperature only with reasoning switched off ("none"); while they think, only the default works
+    # temperature only with reasoning switched off ("none"), while they think, only the default works
     if not openai or config.LLM_REASONING_EFFORT == "none":
         body["temperature"] = 0.3
     headers = {"Authorization": f"Bearer {config.LLM_API_KEY}"} if config.LLM_API_KEY else {}
@@ -97,7 +96,7 @@ def complete_json(system: str, user: str, schema: dict | None = None, name: str 
         name, prompt_tokens, completion_tokens, seconds, completion_tokens / seconds if seconds else 0,
     )
 
-    choice = data["choices"][0]  # we ask for one reply so there is one choice
+    choice = data["choices"][0]  #we ask for one reply so there is one choice
     # finish_reason "length" means the reply stopped because it ran out of room, not because it was done
     if choice.get("finish_reason") == "length":
         if completion_tokens < MAX_COMPLETION_TOKENS:

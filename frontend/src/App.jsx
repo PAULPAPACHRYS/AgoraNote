@@ -105,7 +105,7 @@ function Layout({ userMenu = null }) {
     }
   }, [location]);
 
-  // enter in the search box: go to the results page (an empty search does nothing)
+  //enter in the search box: go to the results page (an empty search does nothing)
   function handleSearch(event) {
     event.preventDefault(); //stop the browser's default form submit (a full page reload)
     if (query.trim()) navigate(`/search?q=${encodeURIComponent(query.trim())}`);

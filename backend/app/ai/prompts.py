@@ -5,11 +5,11 @@ Small local models follow short, concrete rules best, and follow what comes last
 so the language instruction is repeated at the end of every user message
 
 Every LLM call has 2 messages:
-- a *system* message (the constants *_SYSTEM below): the task, the rules and the JSON contract
-- a *user* message (built by the *_user() functions): the actual material for this call
+- a system message (the constants *_SYSTEM below): the task, the rules and the JSON contract
+- a user message (built by the *_user() functions): the actual material for this call
 
-JSON contracts shown to the model match the Pydantic models in schemas.py; the provider also
-receives those models as a JSON Schema, so the shape is enforced, not just described
+JSON contracts shown to the model match the Pydantic models in schemas.py, 
+the provider also receives those models as a JSON Schema, so the shape is enforced, not just described
 """
 import re
 
@@ -25,7 +25,7 @@ RULES = """Rules:
 - All strings are plain text: no Markdown, no HTML, no bullet characters.
 - Reply with a single JSON object that matches the contract exactly, and nothing else."""
 
-# rules for writing multiple-choice questions (chapter quizzes and replacement questions)
+# rules for writing multiple choice questions, ex: chapter quizzes and replacement questions
 QUIZ_RULES = """Quiz questions:
 - Ask about the ideas of the subject (definitions, properties, causes, how and why), not about course
   administration (schedules, instructors, grading, room numbers) and not about exact wording.
@@ -65,7 +65,7 @@ JSON contract:
 
 '''
 The structure step sees only the beginning of each block
-That is enough to find topic boundaries, keeps block numbers easy to follow for a small model 
+that is enough to find topic boundaries, keeps block numbers easy to follow for a small model 
 with the full text it mixed them up with slide numbers and always fits the context window:
 18,000 characters is ~8k tokens even in Greek (~2.3 characters per token),
 leaving room in a 16k window for instructions and the reply

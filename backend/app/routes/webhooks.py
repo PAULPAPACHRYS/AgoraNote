@@ -51,7 +51,7 @@ def signature_is_valid(
         return False
     signed = f"{msg_id}.{timestamp}.".encode() + body
     expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
-    # the header may hold several signatures, "v1,abc v1,def" (e.g. while the secret is being changed)
+    # the header may hold several signatures, "v1,abc v1,def" (ex: while the secret is being changed)
     for entry in signature_header.split():
         version, _, signature = entry.partition(",")
         # compare_digest takes as long for a near miss as for a total miss, so timing gives nothing away

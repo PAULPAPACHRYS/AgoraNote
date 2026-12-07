@@ -28,7 +28,7 @@ if config.ENV == "production" and config.AUTH_MODE == "dev":
 # with Clerk, tokens can only be checked when we know which Clerk instance issues them
 if config.AUTH_MODE == "clerk" and not config.AUTH_ISSUER:
     raise RuntimeError("Refusing to start: AUTH_MODE=clerk needs AUTH_ISSUER (the Clerk Frontend API URL).")
-# storage settings that can't work (e.g. STORAGE_BACKEND=r2 without the R2 keys) stop the start too
+# storage settings that can't work (ex: STORAGE_BACKEND=r2 without the R2 keys) stop the start too
 storage.check_settings()
 
 
@@ -36,7 +36,7 @@ storage.check_settings()
 async def lifespan(app: FastAPI):
     #runs once when the server starts (code before `yield`) and once when it stops (after it)
     # only the API creates tables (not the worker). No migrations yet: reset the DB on schema changes
-    # create_all only creates tables that don't exist yet; it never changes existing ones
+    # create_all only creates tables that don't exist yet, it never changes existing ones
     Base.metadata.create_all(engine)
     yield
 

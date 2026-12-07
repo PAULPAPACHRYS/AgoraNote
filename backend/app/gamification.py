@@ -6,7 +6,7 @@ load_chapter_scores() at the bottom reads those numbers from the database and ap
 
 Rules in short:
 - each chapter has a fixed set of topics (scoring slots), a topic's points are earned once
-- chapter 1's quiz is always open; chapter k's quiz opens once chapter k-1 has earned at least ceil(UNLOCK_RATIO x its max points) 
+- chapter 1's quiz is always open, chapter k's quiz opens once chapter k-1 has earned at least ceil(UNLOCK_RATIO x its max points) 
 - points never go down, so an unlock is permanent
 
 Example with the defaults (5 topics x 10 points, ratio 0.7): a chapter is worth 50 points, its

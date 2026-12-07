@@ -11,7 +11,7 @@ How the tables relate (each arrow is "has many", deleting a parent deletes its c
 - **Chapter** holds the study materials the AI wrote for one part of the material
 - **Topic** is one scoring slot of a chapter's quiz (5 per chapter, see config.QUESTIONS_PER_CHAPTER)
 - **Question** is one multiple-choice question for a topic, after a wrong answer a new question is
-  added to the same topic, so a topic collects its question history; at most one is "active"
+  added to the same topic, so a topic collects its question history, at most one is "active"
 
 `Mapped[int]` is the Python type of a column, `mapped_column(...)` describes the database
 column, and `relationship(...)` gives easy access to related rows (e.g. `study_set.chapters`)
@@ -23,7 +23,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from app import config
 
 class Base(DeclarativeBase):
-    # parent class of all tables; `Base.metadata` knows every table (used by create_all)
+    # parent class of all tables, `Base.metadata` knows every table (used by create_all)
     pass
 
 
@@ -50,17 +50,17 @@ class StudySet(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     # ondelete="CASCADE": when a user row is deleted, the database deletes their study sets too
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    # none until the user types one or the LLM generates one; a typed title always wins
+    # none until the user types one or the LLM generates one, a typed title always wins
     title: Mapped[str | None] = mapped_column(Text)
     # queued | extracting | transcribing | structuring | generating | ready | failed
     status: Mapped[str] = mapped_column(String(20), default="queued")
     # progress and failure reason as a message code plus values (see messages.py), e.g.
-    # {"code": "generating_chapter", "values": {"position": 2, "total": 5}}; the frontend translates them
+    # {"code": "generating_chapter", "values": {"position": 2, "total": 5}} the frontend translates them
     status_message: Mapped[dict | None] = mapped_column(JSONB)
     error: Mapped[dict | None] = mapped_column(JSONB)  # e.g. {"code": "pdf_password", "values": {...}}
     source_text: Mapped[str] = mapped_column(Text, default="")  # all files' text joined together
     overview: Mapped[str] = mapped_column(Text, default="")  # short summary of the whole material
-    # language code of the material ("el", "en", ...), set while structuring; the frontend puts it in
+    # language code of the material ("el", "en", ...), set while structuring, the frontend puts it in
     # lang="..." on the generated content so screen readers pronounce it right. None = unknown
     language: Mapped[str | None] = mapped_column(String(8))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
@@ -99,7 +99,7 @@ class SourceFile(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     study_set_id: Mapped[int] = mapped_column(ForeignKey("study_sets.id", ondelete="CASCADE"), index=True)
-    position: Mapped[int] = mapped_column(Integer)  # upload order, 1..N; texts are joined in this order
+    position: Mapped[int] = mapped_column(Integer)  # upload order, 1..N, texts are joined in this order
     original_filename: Mapped[str] = mapped_column(Text)  # as the user named it, for display
     kind: Mapped[str] = mapped_column(String(10))  # text | audio
     content_type: Mapped[str] = mapped_column(Text, default="")
@@ -151,7 +151,7 @@ class Topic(Base):
     position: Mapped[int] = mapped_column(Integer)
     name: Mapped[str] = mapped_column(Text)  # short topic name written by the LLM
     points: Mapped[int] = mapped_column(Integer, default=config.POINTS_PER_QUESTION)
-    # set when the topic's question is answered correctly; from then on it can't earn points again
+    # set when the topic's question is answered correctly, from then on it can't earn points again
     mastered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

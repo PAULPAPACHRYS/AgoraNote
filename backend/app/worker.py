@@ -39,7 +39,7 @@ from app.models import Chapter, Question, StudySet, Topic
 
 log = logging.getLogger(__name__)
 
-# broker = where task messages are queued; backend = where task results are kept (both Redis)
+# broker = where task messages are queued, backend = where task results are kept (both Redis)
 # the worker reads uploads from storage: stop at startup if its settings can't work
 storage.check_settings()
 
@@ -88,7 +88,7 @@ def shuffle_options(options: list[str], correct_index: int) -> tuple[list[str], 
     """
     shuffle the options in code (LLMs put the right answer first far too often)
     returns the shuffled options and the new position of the correct one. `order` is the shuffled list of old positions,
-    e.g. [2, 0, 3, 1]: the option that was at index 0 is now at order.index(0) = 1
+    ex: [2, 0, 3, 1]: the option that was at index 0 is now at order.index(0) = 1
     """
     order = list(range(len(options)))
     random.shuffle(order)
@@ -125,7 +125,7 @@ def process_study_set(self, study_set_id: int):
         except Exception as exc:
             db.rollback()  #throw away half-done, uncommitted changes before writing the error
             # deleted while being processed: StudySetDeleted, or any database error from saving to the
-            # deleted row (e.g. the next status update). Nothing left to save, report or retry
+            # deleted row, nothing left to save, report or retry
             if not study_set_exists(db, study_set_id):
                 log.info("Study set %s was deleted during processing; stopped (%s)", study_set_id, type(exc).__name__)
                 return
@@ -163,7 +163,7 @@ def generate_replacement_question(self, topic_id: int):
         previous = topic.questions  # ordered by id, so the last one is the most recent
 
         try:
-            #study set's language (e.g. "Greek"), so the new question is in the right language
+            #study set's language, so the new question is in the right language
             language = detect_language(topic.chapter.study_set.source_text)
             # LLM gets every previous question on this topic, so it can ask something different
             new = generate.replacement_question(
@@ -180,7 +180,7 @@ def generate_replacement_question(self, topic_id: int):
             prompt, explanation = last.prompt, last.explanation
             options, correct_index = shuffle_options(last.options, last.correct_index)
 
-        # new active question; the quiz page picks it up on its next poll
+        # new active question, the quiz page picks it up on its next poll
         db.add(Question(
             topic_id=topic.id, prompt=prompt, options=options, correct_index=correct_index,
             explanation=explanation, status="active",
@@ -222,7 +222,7 @@ def run_pipeline(db, study_set: StudySet) -> None:
                     texts[f.position] = extract_text(local[f.position], f.original_filename)
                 except ProcessingError:
                     raise
-                except Exception as exc:  # e.g. a corrupt .docx: tell the user which file
+                except Exception as exc:  # ex: a corrupt .docx: tell the user which file
                     raise ProcessingError("file_unreadable", filename=f.original_filename) from exc
 
         #recordings after the documents: transcription is the slow part, 
@@ -255,7 +255,7 @@ def run_pipeline(db, study_set: StudySet) -> None:
                 raise StudySetDeleted()
 
     # --- 3. combine and check the text ------------------------------------------------------------
-    #join the files in upload order; with several files, a heading line marks where each starts
+    #join the files in upload order, with several files, a heading line marks where each starts
     if len(files) == 1:
         source_text = texts[files[0].position]
     else:

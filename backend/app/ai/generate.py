@@ -78,7 +78,7 @@ def _merge_small_chapters(chapters: list[ChapterSpan], blocks: list[str]) -> lis
         # number of characters in the chapter's blocks
         return sum(len(b) for b in blocks[chapter.start_block : chapter.end_block + 1])
 
-    # walk through the chapters; whenever this chapter or the one before it is too small,
+    # walk through the chapters, whenever this chapter or the one before it is too small,
     # the two become one chapter (which may be merged again with the next one)
     merged: list[ChapterSpan] = []
     for chapter in chapters:
@@ -134,7 +134,7 @@ def structure(blocks: list[str]) -> StructureOut:
         result = StructureOut.model_validate(repaired, context={"n_blocks": len(blocks)})
     except ValueError:
         #still no valid chapters: fall back to evenly sized chapters so the user isn't stuck
-        log.exception("Structuring failed; falling back to even chapters")
+        log.exception("Structuring failed, falling back to even chapters")
         result = mock.structure(blocks)
         result.language = ""  # the mock's "en" is only a guess: unknown (Greek is still recognised)
     #after validation on purpose: splitting may give more than the 10 chapters we ask the LLM for

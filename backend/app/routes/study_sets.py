@@ -47,10 +47,10 @@ DAY = timedelta(hours=24)
 def safe_filename(name: str) -> str:
     """
     keep storage keys to plain ASCII, the original name is stored separately for display
-    E.g. "Σημειώσεις 1.pdf" -> "file.pdf" and "My notes (v2).docx" -> "My_notes_v2.docx"
+    ex: "Σημειώσεις 1.pdf" -> "file.pdf" and "My notes (v2).docx" -> "My_notes_v2.docx"
     """
     base, ext = os.path.splitext(os.path.basename(name))  # basename: ignore any folder in the name
-    # every run of other characters becomes one "_"; at most 80 characters
+    # every run of other characters becomes one "_", at most 80 characters
     base = re.sub(r"[^A-Za-z0-9._-]+", "_", base).strip("._")[:80] or "file"
     return base + ext.lower()
 
@@ -85,7 +85,7 @@ def daily_usage(db: Session, user: User) -> dict:
 
 def validate_upload(upload: UploadFile) -> str:
     """
-    check extension and size of one uploaded file; returns its kind (text | audio)
+    check extension and size of one uploaded file, returns its kind (text | audio)
     raises a 400 error with a message the frontend shows as-is
     `upload.size` is known because FastAPI has already received the whole file (into a temporary file) before calling the endpoint
     """
@@ -278,7 +278,7 @@ def stored_file_keys(study_set: StudySet) -> list[str]:
 
 
 def delete_stored_files(keys: list[str]) -> None:
-    # one file that can't be deleted (e.g. R2 briefly unreachable) must not stop the others
+    # one file that can't be deleted (ex: R2 briefly unreachable) must not stop the others
     for key in keys:
         try:
             storage.delete(key)

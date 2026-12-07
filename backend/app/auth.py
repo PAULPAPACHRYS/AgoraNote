@@ -44,11 +44,11 @@ def _signing_key(token: str):
 
 
 def verify_clerk_token(token: str) -> dict:
-    #check a Clerk session token and return its claims; raises jwt.PyJWTError if anything is wrong
+    #check a Clerk session token and return its claims, raises jwt.PyJWTError if anything is wrong
     claims = jwt.decode(
         token,
         _signing_key(token),
-        algorithms=["RS256"],  # the algorithm Clerk signs with; never accept anything else
+        algorithms=["RS256"],  # the algorithm Clerk signs with, never accept anything else
         issuer=config.AUTH_ISSUER,  # tokens from another Clerk instance are rejected
         leeway=5,  # seconds of tolerance for small clock differences between Clerk and this server
         options={"require": ["exp", "iat", "iss", "sub"]},  #exp and nbf are checked automatically

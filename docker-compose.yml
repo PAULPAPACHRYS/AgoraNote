@@ -1,13 +1,15 @@
 services:
   db:
-    # Keep the major version in step with the Railway Postgres instance (Railway's default is 16).
-    image: postgres:16
+    # Keep the major version in step with the Railway Postgres instance (18, checked Nov 2026).
+    image: postgres:18
     environment:
       POSTGRES_USER: agoranote
       POSTGRES_PASSWORD: agoranote
       POSTGRES_DB: agoranote
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # from 18 on the image keeps its data in /var/lib/postgresql/18/docker, so the volume goes one
+      # folder up. New volume name: 18 can't read the files of the old 16 volume ("pgdata")
+      - pgdata18:/var/lib/postgresql
     ports:
       - "5432:5432"
     healthcheck:
@@ -98,7 +100,7 @@ services:
       - "5173:5173"
 
 volumes:
-  pgdata:
+  pgdata18:
   uploads:
   frontend_node_modules:
   hf-hub-cache:

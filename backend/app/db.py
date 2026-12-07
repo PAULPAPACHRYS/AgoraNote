@@ -16,9 +16,10 @@ SessionLocal = sessionmaker(bind=engine)
 
 
 def get_db():
-    """FastAPI dependency: one session per request, always closed afterwards
+    """
+    FastAPI dependency: one session per request, always closed afterwards
 
-    Used as `db: Session = Depends(get_db)`, FastAPI runs the code up to `yield`, hands the session to
+    used as `db: Session = Depends(get_db)`, FastAPI runs the code up to `yield`, hands the session to
     the endpoint, and runs the `finally` part once the response is done, even if the endpoint failed
     """
     db = SessionLocal()

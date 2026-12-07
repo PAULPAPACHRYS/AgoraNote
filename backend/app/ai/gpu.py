@@ -1,13 +1,13 @@
 """
 Keeps the local LLM (Ollama) and Whisper (speaches) from being on the GPU at the same time
 
-Both don't fit in 8 GB together
+The local models don't fit in 8 GB vram together
 With SHARED_GPU=true:
 - every single GPU call (one LLM request, or one audio segment of at most 10 minutes) holds a lock in
   Redis, so calls from different Celery tasks take turns instead of overlapping
 - before transcribing, Ollama is told to unload its model (keep_alive 0)
-- Whisper unloads itself after every request (speaches runs with WHISPER__TTL=0; its unload endpoint
-  DELETE /api/ps/{model} deadlocks in the version we use)
+- Whisper unloads itself after every request, speaches runs with WHISPER__TTL=0, its unload endpoint
+  DELETE /api/ps/{model} deadlocks in the version we use
 
 Locking per call (not per study set) means a replacement quiz question waits at most for the current segment,
 never behind a whole hour-long transcription
@@ -47,7 +47,7 @@ def use_gpu(task: str):
     """
     wrap one GPU call: `with use_gpu("llm"): ...` or `with use_gpu("transcribe"): ...`
     a context manager: the code before `yield` runs when the `with` block starts, the code after it
-    when the block ends. Here: wait for the lock, (unload Ollama,) run the block, release the lock
+    when the block ends. Here wait for the lock, (unload Ollama,) run the block, release the lock
     """
     if not config.SHARED_GPU:  # hosted APIs: nothing to coordinate, run the call straight away
         yield

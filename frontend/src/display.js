@@ -6,7 +6,7 @@
  - the user's account (GET/PUT /api/display-settings), so they follow the user to other browsers and devices
 
  DisplaySettings.jsx loads them from there after signing in and saves every change there
- they take effect as data-* attributes on <html> (e.g. <html data-theme="dark">) and styles.css does
+ they take effect as data-* attributes on <html> (ex: <html data-theme="dark">) and styles.css does
  the rest, so no component has to know about them, the language becomes <html lang="...">
 
  every setting of the settings panel with its choices, in the order the panel shows them 

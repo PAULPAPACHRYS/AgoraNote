@@ -61,7 +61,7 @@ const app = <RouterProvider router={router} />;
  StrictMode is a development helper: it runs effects twice to reveal bugs so in development you
  may see each request twice in the network tab, production builds don't do that
  
- In Clerk mode the whole app sits inside ClerkProvider, which loads Clerk, keeps track of the signed-in
+ In Clerk mode the whole app sits inside ClerkProvider, which loads Clerk, keeps track of the signed in
  user and makes Clerk's components and hooks (used in App.jsx) work
  
  the publishable key only identifies our Clerk instance, it is not a secret

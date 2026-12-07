@@ -3,7 +3,7 @@ All configuration, read once from environment variables
 
 -Every setting lives here, so the rest of the code just does `from app import config` and reads `config.SOMETHING`
 -Values come from the environment: locally Docker Compose loads them from `.env`
-(see `.env.example` for every variable with an explanation); on Railway they are set per service
+(see `.env.example` for every variable with an explanation), on Railway they are set per service
 -Each `os.environ.get(NAME, default)` falls back to a development-friendly default, so the app starts
 even when a variable is missing
 """
@@ -30,10 +30,10 @@ REDIS_URL = os.environ.get("REDIS_URL", "redis://redis:6379/0")
 # --- auth -----------------------------------------------------------------------------------------
 
 # "dev" = no login, every request is one fixed development user (see auth.py)
-# "clerk" = users sign in with Clerk; every request carries a Clerk session token that auth.py checks
+# "clerk" = users sign in with Clerk, every request carries a Clerk session token that auth.py checks
 AUTH_MODE = os.environ.get("AUTH_MODE", "dev")
-# The Clerk instance's "Frontend API URL", e.g. https://your-app.clerk.accounts.dev. Clerk writes it
-# into every token as the issuer ("iss"); tokens from any other issuer are rejected.
+# The Clerk instance's "Frontend API URL", ex: https://your-app.clerk.accounts.dev. Clerk writes it
+# into every token as the issuer ("iss"), tokens from any other issuer are rejected.
 AUTH_ISSUER = os.environ.get("AUTH_ISSUER", "").rstrip("/")
 # Where Clerk publishes the public keys that token signatures are checked with. Clerk's standard
 # location is the Frontend API URL + /.well-known/jwks.json, so it can usually stay empty.
@@ -57,7 +57,7 @@ R2_BUCKET = os.environ.get("R2_BUCKET", "")
 # --- study materials LLM --------------------------------------------------
 
 # LLM_PROVIDER: "openai" = any OpenAI-compatible Chat Completions API: Ollama's /v1 endpoint locally,
-# OpenAI itself (gpt-6-luna) on Railway; "mock" = canned answers, no AI (tests)
+# OpenAI itself (gpt-6-luna) on Railway, "mock" = canned answers, no AI (tests)
 LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "mock")
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
 LLM_MODEL = os.environ.get("LLM_MODEL", "")
@@ -71,7 +71,7 @@ LLM_REASONING_EFFORT = os.environ.get("LLM_REASONING_EFFORT", "")
 # --- speech to text LLM ----------------------------------------------------
 
 # TRANSCRIBE_PROVIDER: "openai" = any OpenAI-compatible /audio/transcriptions API: speaches (local
-# Whisper) locally, OpenAI itself (gpt-transcribe) on Railway; "mock" = a placeholder transcript
+# Whisper) locally, OpenAI itself (gpt-transcribe) on Railway, "mock" = a placeholder transcript
 TRANSCRIBE_PROVIDER = os.environ.get("TRANSCRIBE_PROVIDER", "mock")
 TRANSCRIBE_API_KEY = os.environ.get("TRANSCRIBE_API_KEY", "")
 TRANSCRIBE_MODEL = os.environ.get("TRANSCRIBE_MODEL", "")
@@ -93,7 +93,7 @@ MAX_FILE_MB = int(os.environ.get("MAX_FILE_MB", "200"))
 # upper limit for the combined text of a study set (all files, after extraction/transcription)
 MAX_INPUT_CHARS = int(os.environ.get("MAX_INPUT_CHARS", "200000"))
 # at most this many new study sets per user in any 24 hours (deleted sets still count, retries don't),
-# so one account can't keep the AI busy (or, with a hosted API, run up its cost); 0 = no limit
+# so one account can't keep the AI busy (or, with a hosted API, run up its cost), 0 = no limit
 MAX_STUDY_SETS_PER_DAY = int(os.environ.get("MAX_STUDY_SETS_PER_DAY", "5"))
 
 # --- game constants ----------------------------------

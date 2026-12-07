@@ -130,7 +130,7 @@ wrong answer the new question comes within about a minute even during an hour-lo
 silence); it is a speaches-only option, so keep it `false` with OpenAI.
 
 For the hosted version, the same code works with OpenAI: `TRANSCRIBE_BASE_URL=https://api.openai.com/v1`,
-`TRANSCRIBE_MODEL=whisper-1`, `TRANSCRIBE_API_KEY=...`, `TRANSCRIBE_VAD_FILTER=false`, `SHARED_GPU=false`.
+`TRANSCRIBE_MODEL=gpt-transcribe`, `TRANSCRIBE_API_KEY=<your OpenAI key>`, `TRANSCRIBE_VAD_FILTER=false`, `SHARED_GPU=false`.
 
 ## Signing in: Clerk
 
@@ -254,16 +254,16 @@ Everything is set in Railway's dashboard; the repository has no Railway config f
 
 ### 3. Shared variables (the secrets, typed once)
 
-**Project Settings → Shared Variables**, add:
+**Project Settings → Shared Variables**, add these, replacing every `<...>` with your own value:
 
 ```
-OPENAI_API_KEY=sk-...
-R2_ACCOUNT_ID=...
-R2_ACCESS_KEY_ID=...
-R2_SECRET_ACCESS_KEY=...
-R2_BUCKET=...
-AUTH_ISSUER=https://your-app-12.clerk.accounts.dev
-CLERK_WEBHOOK_SIGNING_SECRET=whsec_...
+OPENAI_API_KEY=<your OpenAI key, starts with sk->
+R2_ACCOUNT_ID=<account id>
+R2_ACCESS_KEY_ID=<access key id>
+R2_SECRET_ACCESS_KEY=<secret access key>
+R2_BUCKET=<bucket name>
+AUTH_ISSUER=<your Clerk Frontend API URL, like https://your-app-12.clerk.accounts.dev>
+CLERK_WEBHOOK_SIGNING_SECRET=<signing secret, starts with whsec_>
 ```
 
 ### 4. The `api` service
@@ -323,10 +323,14 @@ It creates the database tables itself on its first start.
 4. **Variables → Raw Editor**:
 
 ```
-VITE_API_URL=https://${{api.RAILWAY_PUBLIC_DOMAIN}}
+VITE_API_URL=<the api's address from step 4, like https://api-production-1a2b.up.railway.app>
 VITE_AUTH_MODE=clerk
-VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
+VITE_CLERK_PUBLISHABLE_KEY=<your Clerk publishable key, starts with pk_test_>
 ```
+
+Type the api's address in full, with no slash at the end: a reference like
+`https://${{api.RAILWAY_PUBLIC_DOMAIN}}` came through empty during the build, and the app then
+called `https:///api/...` ("Could not reach the server").
 
 These are read while the app is **built** (the Dockerfile declares them with `ARG`), so changing one
 needs a redeploy of `frontend`, which Railway offers after every variable change.

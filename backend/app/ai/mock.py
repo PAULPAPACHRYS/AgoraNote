@@ -5,9 +5,9 @@ they build plausible output from the input text itself (no network, no API key),
 same Pydantic contracts as real LLM output, so the whole app and the tests work offline
 
 used when LLM_PROVIDER=mock (see generate.py), and as the fallback when the real LLM can't produce
-usable chapter boundaries. The quality is deliberately crude: titles are the first words of the text,
-"key terms" are the most frequent long words, and quiz options are one real sentence plus altered
-copies of it. Deterministic = the same input always gives the same output (no randomness), which keeps the tests stable
+usable chapter boundaries, the quality is deliberately crude: titles are the first words of the text,
+"key terms" are the most frequent long words, and quiz options are one real sentence plus altered copies of it
+deterministic = the same input always gives the same output (no randomness), which keeps the tests stable
 """
 import re
 from collections import Counter
@@ -24,12 +24,12 @@ def _first_words(text: str, n: int) -> str:
 
 
 def _without_file_headings(text: str) -> str:
-    # drop the "=== filename ===" lines the worker puts between files
+    #drop the "=== filename ===" lines the worker puts between files
     return re.sub(r"^=== .* ===$", "", text, flags=re.MULTILINE).strip()
 
 
 def _trim(text: str, limit: int = 200) -> str:
-    # shorten to at most `limit` characters, cutting at a space and adding "…"
+    #shorten to at most `limit` characters, cutting at a space and adding "…"
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
 
 
@@ -40,9 +40,9 @@ def _terms(text: str, count: int) -> list[str]:
     first_form = {}
     for w in words:
         first_form.setdefault(w.casefold(), w)
-    order = list(first_form)  # first-appearance order breaks ties, so output is deterministic
+    order = list(first_form)  # first appearance order breaks ties, so output is deterministic
     terms = []
-    #prefer words of 7+ letters; if there aren't enough, take words of 4+ letters as well
+    #prefer words of 7+ letters, if there aren't enough, take words of 4+ letters as well
     for min_len in (7, 4):
         ranked = sorted(
             (w for w in order if len(w) >= min_len and first_form[w] not in terms),
@@ -54,7 +54,7 @@ def _terms(text: str, count: int) -> list[str]:
 
 
 def _sentence_about(term: str, sentences: list[str], avoid: set[str] = frozenset()) -> str:
-    #first sentence mentioning `term` (one not in `avoid` if possible; any sentence as a last resort)
+    #first sentence mentioning `term`, one not in `avoid` if possible, any sentence as a last resort
     matches = [s for s in sentences if term.casefold() in s.casefold()] or sentences
     fresh = [s for s in matches if s not in avoid]
     return (fresh or matches)[0]
@@ -70,7 +70,7 @@ def _options(sentence: str, term: str, other_term: str) -> list[str]:
         swapped if swapped != correct else correct.rstrip(".") + ", but only in rare cases.",
         f'The chapter says that "{term}" has nothing to do with "{other_term}".',
     ]
-    #4 options must be different; on a clash, add a number until it is unique
+    #4 options must be different, on a clash, add a number until it is unique
     options, seen = [], set()
     for i, option in enumerate(candidates):
         while option.strip().casefold() in seen:
@@ -109,7 +109,7 @@ def structure(blocks: list[str]) -> StructureOut:
     ]
     return StructureOut.model_validate(
         {
-            # the mock always says English; prompts.language_code() turns Greek material into "el"
+            # the mock always says English, prompts.language_code() turns Greek material into "el"
             "language": "en",
             "title": _first_words(first_sentences[0], 8),
             "overview": " ".join(first_sentences[:3]),
@@ -128,7 +128,7 @@ def chapter_materials(title: str, text: str) -> ChapterOut:
     third = max(1, len(sentences) // 3)
     groups = [g for g in (sentences[:third], sentences[third : 2 * third], sentences[2 * third :]) if g]
 
-    # one quiz item per term; `used` keeps two items from being about the same sentence
+    # one quiz item per term, `used` keeps two items from being about the same sentence
     quiz, used = [], set()
     for i, term in enumerate(terms[: config.QUESTIONS_PER_CHAPTER]):
         sentence = _sentence_about(term, sentences, used)

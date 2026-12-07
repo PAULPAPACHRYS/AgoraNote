@@ -24,7 +24,7 @@ export function setTitle(studySet) {
 }
 
 /*
- lang attribute for a set's title: the material's language (e.g. "el"), but only for a real title
+ lang attribute for a set's title: the material's language, but only for a real title
  the placeholder above is in the interface language like the rest of the interface
  null = no lang attribute
 */

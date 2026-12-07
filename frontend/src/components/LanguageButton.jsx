@@ -26,7 +26,7 @@ export default function LanguageButton({ account = false }) {
         //waited for, because reloading the page would cancel the request
         await api("/api/display-settings", { method: "PUT", body: settings });
       } catch {
-        //not saved to the account (e.g. the server can't be reached), this browser still has it
+        //not saved to the account (ex: the server can't be reached), this browser still has it
       }
     }
     window.location.reload();

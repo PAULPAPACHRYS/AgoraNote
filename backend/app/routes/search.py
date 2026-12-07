@@ -27,7 +27,7 @@ MAX_RESULTS = 20  # the results page shows at most this many study sets, and thi
 #it works the same for Greek and English, written as a literal so the expression matches the GIN index exactly
 SIMPLE = literal_column("'simple'::regconfig")
 
-# ts_headline marks matches with [[ ]]; the frontend turns those into <mark>, so no HTML comes from here
+# ts_headline marks matches with [[ ]], the frontend turns those into <mark>, so no HTML comes from here
 HEADLINE_OPTIONS = "StartSel=[[, StopSel=]], MinWords=10, MaxWords=25, MaxFragments=2, FragmentDelimiter=\" … \""
 
 

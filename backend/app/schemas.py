@@ -4,7 +4,7 @@ Pydantic models: the exact shape of JSON going in and out
 Pydantic checks data against these classes: wrong types, missing fields or failed rules raise a ValidationError
 They are used for 3 things:
 1. **API responses/requests**: an endpoint's `response_model=...` makes FastAPI send exactly these
-   fields and nothing else, so e.g. a question's answer can never leak by accident
+   fields and nothing else, ex: a question's answer can never leak by accident
 2. **LLM output contracts**: the JSON the LLM must produce. Its replies are validated against these
    models (see ai/generate.py), and the same models are turned into JSON Schemas that tell the LLM
    server which shape to produce (structured output)
@@ -98,7 +98,7 @@ class ChapterScore(BaseModel):
 
 
 class Message(BaseModel):
-    #text for the user as a code plus values (see messages.py); the frontend translates it
+    #text for the user as a code plus values (see messages.py), the frontend translates it
     code: str
     values: dict = {}
 
@@ -211,7 +211,7 @@ class SearchResults(BaseModel):
 
 
 # --- LLM output contracts (see prompts.py) ----------------------------------------------------
-# field(...) rules like min_length/ge also end up in the JSON Schema sent to the LLM server, which then forces the model to respect them (e.g. exactly 4 options)
+# field(...) rules like min_length/ge also end up in the JSON Schema sent to the LLM server, which then forces the model to respect them
 
 class ChapterSpan(BaseModel):
     # one chapter as a range of numbered text blocks (inclusive): blocks start_block..end_block

@@ -49,12 +49,12 @@ export function messageText(message) {
   return key in TEXTS.en ? t(key, message.values) : t("message.unknown");
 }
 
-//date the local way, e.g. 19/11/2026 in Greek
+//date the local way, ex: 19/11/2026 in Greek
 export function formatDate(value) {
   return new Date(value).toLocaleDateString(language);
 }
 
-//date and time the local way, e.g. "20 Nov 2026, 14:32" ("20 Νοε 2026, 14:32" in Greek)
+//date and time the local way, ex: "20 Nov 2026, 14:32" ("20 Νοε 2026, 14:32" in Greek)
 export function formatDateTime(value) {
   return new Date(value).toLocaleString(language, { dateStyle: "medium", timeStyle: "short" });
 }

@@ -30,7 +30,7 @@ export default function DisplaySettings({ account = false }) {
     api("/api/display-settings")
       .then((saved) => {
         if (!saved) return;
-        //anything the account doesn't have yet (e.g. no language chosen) keeps this browser's value
+        //anything the account doesn't have yet (ex: no language chosen) keeps this browser's value
         const fromAccount = cleanDisplay(saved, loadDisplay());
         setSettings(fromAccount);
         saveDisplay(fromAccount);

@@ -53,7 +53,7 @@ def transcribe(
     transcribe a whole recording (any audio/video format ffmpeg reads)
     the recording is cut into <=10-minute segments that are transcribed in order
     Whisper detects the language on the first segment that language is then passed for all other segments,
-    because detection on a single segment (e.g. one full of English terms in a Greek lecture) 
+    because detection on a single segment (ex: one full of English terms in a Greek lecture) 
     can go wrong `on_progress(i, n)` is called before segment i of n
     """
     if config.TRANSCRIBE_PROVIDER == "mock":
@@ -83,7 +83,7 @@ def collapse_repeats(text: str) -> str:
         run = 1
         while i + run < len(sentences) and sentences[i + run] == sentences[i]:
             run += 1
-        kept.extend(sentences[i : i + (1 if run >= 3 else run)])  # 3+ in a row: keep one; else keep all
+        kept.extend(sentences[i : i + (1 if run >= 3 else run)])  # 3+ in a row: keep one, else keep all
         i += run  # continue after the run
     return " ".join(kept)
 
@@ -99,9 +99,9 @@ def uses_languages_list() -> bool:
 
 def transcribe_segment(path: str, language: str | None = None) -> tuple[str, str | None]:
     """
-    transcribe one short audio file; returns (text, detected language code or None)
+    transcribe one short audio file, returns (text, detected language code or None)
     raises httpx errors for network problems, timeouts, rate limits and 5xx (the Celery task retries those)
-    and RuntimeError for other HTTP errors (retrying won't help)
+    and RuntimeError for other HTTP errors
 
     temperature 0 makes the model pick the most likely words instead of sampling
     """

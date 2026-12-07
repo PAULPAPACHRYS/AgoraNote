@@ -2,13 +2,12 @@
 Where uploaded files are saved: a local folder (development) or Cloudflare R2 (STORAGE_BACKEND=r2)
 
 Files are addressed by a *key*, a path-like string such as "users/1/sets/7/1-notes.pdf" (built in routes/study_sets.py)
-The rest of the code only uses the functions below, so it doesn't know or care which backend is used
+the rest of the code only uses the functions below, so it doesn't know or care which backend is used
 
-- local: the "storage" is a folder (LOCAL_STORAGE_DIR, a Docker volume shared by the API, which saves uploads,
-  and the workers, which read them)
-- r2: Cloudflare R2 object storage, a "bucket" of files in the cloud, spoken to with boto3 (Amazon's S3 library;
-  R2 speaks the same S3 API). The key is the object's name in the bucket. The bucket stays private: there are no
-  public links, only the API (uploading, deleting) and the workers (reading) access it, with an R2 API token
+- local: the "storage" is a folder (LOCAL_STORAGE_DIR, a Docker volume shared by the API, which saves uploads, and the workers, which read them)
+- r2: Cloudflare R2 object storage, a "bucket" of files in the cloud, spoken to with boto3
+  the key is the object's name in the bucket, the bucket stays private: there are no public links,
+only the API (uploading, deleting) and the workers (reading) access it, with an R2 API token
 """
 import os
 import shutil
@@ -33,7 +32,7 @@ def check_settings() -> None:
 # --- local folder -----------------------------------------------------------------------------------
 
 def _local_path(key: str) -> str:
-    #the file on disk for a key, e.g. /data/uploads/users/1/sets/7/1-notes.pdf
+    #the file on disk for a key, ex: /data/uploads/users/1/sets/7/1-notes.pdf
     return os.path.join(config.LOCAL_STORAGE_DIR, key)
 
 
@@ -105,7 +104,7 @@ def read_text(key: str) -> str:
 
 
 def transcript_key(key: str) -> str:
-    #where a recording's transcript is saved: next to the upload, e.g. ".../1-lecture.mp4.transcript.txt"
+    #where a recording's transcript is saved: next to the upload, ex: ".../1-lecture.mp4.transcript.txt"
     return key + ".transcript.txt"
 
 
